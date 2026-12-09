@@ -70,11 +70,22 @@ class FarojobScraper(BaseScraper):
             date_pub = parse_french_date(time_tag.get("datetime") or time_tag.get_text(" "))
 
         h1 = soup.find("h1")
+        titre = clean(h1.get_text(" ")) if h1 else meta_content(soup, "og:title")
+        if not titre or titre.lower() == "farojob":
+            raise ValueError("page sans offre (titre = nom du site)")
+        # L'entreprise est lue dans le TITRE ('X recrute Y') : les liens /entreprises/
+        # de la page incluent la barre latérale (autres entreprises).
+        m = re.match(r"^(.{2,70}?)\s+(?:recrute(?:nt)?|is hiring|is looking for|embauche)\s", titre, re.I)
+        link_company = _links_text(main, "/entreprises/") or _links_text(main, "/companies/")
+        if link_company:
+            link_company = re.sub(r"^Entreprises,\s*", "", link_company).split(",")[0].strip()
+        contrat = _links_text(main, "/job-type/")
         specific = {
-            "titre": clean(h1.get_text(" ")) if h1 else meta_content(soup, "og:title"),
-            "entreprise": _links_text(main, "/entreprises/") or _links_text(main, "/companies/"),
+            "titre": titre,
+            "entreprise": clean(m[1]) if m else link_company,
             "lieu": _links_text(main, "/job-location/"),
-            "type_contrat": _links_text(main, "/job-type/"),
+            "type_contrat": contrat.split(",")[-1].strip() if contrat else None,  # sans le menu
+            "mots_cles": _links_text(main, "/job-tag/"),
             "secteur": _links_text(main, "/job-category/"),
             "date_publication": date_pub,
             "description": description or section_text(soup, ["description", "missions"])
@@ -84,6 +95,8 @@ class FarojobScraper(BaseScraper):
         }
 
         rec = merge(from_jsonld, specific, from_labels)
+        if (rec.get("mots_cles") or "").lower().startswith("fréquence des e-mails"):
+            rec["mots_cles"] = None                                  # widget newsletter, pas des mots-clés
         for col in ("date_publication", "date_expiration"):
             rec[col] = parse_french_date(rec.get(col)) or rec.get(col)
         return rec

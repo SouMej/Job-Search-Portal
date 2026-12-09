@@ -1,0 +1,29 @@
+dimension,indicateur,valeur
+Complétude,% de cellules vides (colonnes brutes),21.7
+Complétude,Valeurs manquantes déguisées (« Entreprise Anonyme »…),446.0
+Complétude,% d'offres sans salaire exploitable,74.8
+Complétude,% d'offres sans expérience exploitable,22.8
+Complétude,% d'offres sans niveau d'études exploitable,33.1
+Précision,Salaires invalides (hors 300–20 000 TND),21.0
+Précision,Descriptions de moins de 50 caractères,3.0
+Précision,Dates de publication après la collecte,0.0
+Précision,Entreprise Farojob incohérente avec le titre,183.0
+Conformité,Formats de salaire distincts,30.0
+Conformité,Libellés d'expérience distincts,27.0
+Conformité,Libellés de niveau d'études distincts,42.0
+Cohérence,Expiration avant publication,0.0
+Cohérence,Titre junior/stagiaire mais ≥ 5 ans exigés,0.0
+Cohérence,Titre senior/confirmé mais ≤ 1 an exigé,5.0
+Cohérence,Libellés de secteur distincts (vocabulaires des sites),123.0
+Actualité,Âge médian des offres à la collecte (jours),14.0
+Actualité,% d'offres inactives à la collecte,8.1
+Actualité,Durée de validité > 90 jours,3.0
+Pertinence,Offres hors Tunisie,33.0
+Pertinence,Colonnes constantes (une seule valeur),1.0
+Pertinence,Colonnes remplies par un seul site,3.0
+Unicité,Doublons exacts (titre + entreprise + description),81.0
+Unicité,Doublons titre nettoyé + entreprise,156.0
+Unicité,"Quasi-doublons (cosinus ≥ 0,9)",823.0
+Clarté,Titres avec entités HTML (&amp; …),1.0
+Clarté,"Titres avec bruit ('| ville', '(H/F)')",2918.0
+Clarté,Titres de plus de 80 caractères,1486.0

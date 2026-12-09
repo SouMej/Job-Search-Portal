@@ -1,0 +1,29 @@
+dimension,indicateur,avant,après,remarque
+Complétude,% de cellules vides (colonnes brutes),21.7,13.4,
+Complétude,Valeurs manquantes déguisées (« Entreprise Anonyme »…),446.0,0.0,
+Complétude,% d'offres sans salaire exploitable,74.8,74.7,volontairement non imputé (absence = information)
+Complétude,% d'offres sans expérience exploitable,22.8,0.0,imputé par régression + indicateur exp_manquante
+Complétude,% d'offres sans niveau d'études exploitable,33.1,0.0,imputé par le mode + indicateur
+Précision,Salaires invalides (hors 300–20 000 TND),21.0,0.0,
+Précision,Descriptions de moins de 50 caractères,3.0,0.0,
+Précision,Dates de publication après la collecte,0.0,0.0,
+Précision,Entreprise Farojob incohérente avec le titre,183.0,0.0,
+Conformité,Formats de salaire distincts,30.0,1.0,unifié : salaire_min / salaire_max en TND
+Conformité,Libellés d'expérience distincts,27.0,1.0,unifié : exp_min / exp_max en années
+Conformité,Libellés de niveau d'études distincts,42.0,1.0,unifié : niveau_etudes_num (Bac+N)
+Cohérence,Expiration avant publication,0.0,0.0,
+Cohérence,Titre junior/stagiaire mais ≥ 5 ans exigés,0.0,0.0,
+Cohérence,Titre senior/confirmé mais ≤ 1 an exigé,5.0,5.0,"signalé, non corrigé : impossible de savoir quel champ est faux"
+Cohérence,Libellés de secteur distincts (vocabulaires des sites),123.0,122.0,secteur gardé pour l'affichage ; étiquette = 13 domaines
+Actualité,Âge médian des offres à la collecte (jours),14.0,14.0,
+Actualité,% d'offres inactives à la collecte,8.1,8.2,"gardées pour l'apprentissage, masquées dans le portail"
+Actualité,Durée de validité > 90 jours,3.0,2.0,
+Pertinence,Offres hors Tunisie,33.0,0.0,
+Pertinence,Colonnes constantes (une seule valeur),1.0,0.0,« statut » supprimée
+Pertinence,Colonnes remplies par un seul site,3.0,2.0,"colonnes propres à un site, gardées (ex. exigences dans le texte)"
+Unicité,Doublons exacts (titre + entreprise + description),81.0,0.0,
+Unicité,Doublons titre nettoyé + entreprise,156.0,49.0,"même métier, autre lieu ou autre description : offres distinctes"
+Unicité,"Quasi-doublons (cosinus ≥ 0,9)",823.0,437.0,"offres différentes au même modèle de description, groupées pour le découpage"
+Clarté,Titres avec entités HTML (&amp; …),1.0,0.0,
+Clarté,"Titres avec bruit ('| ville', '(H/F)')",2918.0,0.0,
+Clarté,Titres de plus de 80 caractères,1486.0,596.0,titres Tanitjobs avec précisions après « – »

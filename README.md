@@ -42,7 +42,7 @@ précédent et écrit dans le suivant, ce qui rend tout le pipeline reproductibl
 python -m venv .venv
 # Windows : .venv\Scripts\activate      Linux/Mac : source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest tests -q          # doit afficher : 5 passed
+python -m pytest tests -q          # doit afficher : 6 passed
 ```
 
 Le mode navigateur (`--browser`) demande en plus : `playwright install chromium`
@@ -57,7 +57,33 @@ python -m scraper.run --max-pages 1 --max-offers 5 --debug
 python -m scraper.run --max-pages 60 --incremental
 ```
 
-À la fin, un **rapport de remplissage** indique le % de valeurs trouvées par
+```bash
+# 3) Fusionner tous les CSV de data/raw/ en un seul : data/interim/jobs_all.csv
+python -m scraper.merge
+```
+
+À la fin de chaque collecte, un **rapport de remplissage** indique le % de valeurs trouvées par
 colonne. Une colonne importante à 0 % (titre, description, entreprise…)
 signifie que la structure du site n'a pas été reconnue : envoyer alors le
 fichier correspondant de `data/debug/` pour corriger le scraper.
+
+## Compréhension et préparation des données (sprints 2-3)
+
+```bash
+python -m scraper.merge                 # data/raw/*.csv -> data/interim/jobs_all.csv
+cd notebooks
+jupyter notebook                        # ouvrir 02 puis 03 et tout exécuter
+```
+
+| Fichier | Contenu |
+|---|---|
+| `notebooks/02_comprehension_donnees.ipynb` | Exploration, définition des 13 domaines, audit des 8 dimensions de qualité |
+| `notebooks/03_preparation_donnees.ipynb` | Nettoyage, transformation, discrétisation, découpage, réduction de dimension |
+| `src/text.py` | Nettoyage des titres, prétraitement du texte |
+| `src/labeling.py` | Règles d'étiquetage par domaine |
+| `src/preparation.py` | Conversion salaire / expérience / études / lieu / contrats |
+| `src/quality.py` | Indicateurs de qualité, détection des quasi-doublons |
+| `data/processed/jobs_clean.csv` | Données propres + colonne `split` (train / test / gold / non_etiquete) |
+| `data/annotation/echantillon_a_verifier.csv` | 313 offres à vérifier à la main |
+| `reports/audit_qualite_avant_apres.csv` | Audit qualité avant / après |
+| `reports/figures/` | Graphiques pour la présentation |

@@ -92,3 +92,27 @@ def test_farojob_taxonomies():
     assert rec["date_publication"] == "2026-11-13"
     assert "SolidWorks" in rec["description"]
     assert BaseScraper.reference_from(url, s) == 98765
+
+
+def test_farojob_corrections():
+    import pytest
+    from src.text import clean_title, entreprise_from_title
+    from src.preparation import parse_lieu
+    assert clean_title("Hôtel le Pacha recrute Commis de Restaurant") == "Commis de Restaurant"
+    assert clean_title("Happyness recrute des Conseiller.es de Vente") == "Conseiller de Vente"
+    assert clean_title("Chargé de recherche clinique (H/F)") == "Chargé de recherche clinique"
+    assert entreprise_from_title("Outsourcia is looking for Customer Support") == "Outsourcia"
+    assert parse_lieu("Avenue 2 Mars, Ksar Hellal, Tunisia") == ("Monastir", "Tunisie")
+    assert parse_lieu("Nouakchott") == (None, "Étranger")
+    html = """<html><body><main><article><h1>Farojob</h1></article></main></body></html>"""
+    with pytest.raises(ValueError):
+        FarojobScraper().parse_offer("https://www.farojob.net/jobs/x/", soup(html))
+    html = """<html><body><main><article><h1>ACME recrute Comptable</h1>
+      <a href="https://www.farojob.net/entreprises/autre/">Entreprises, Autre Société</a>
+      <a href="https://www.farojob.net/job-type/a/">Emploi Concours</a>
+      <a href="https://www.farojob.net/job-type/b/">Secteur privé</a>
+      <div class="job-desc"><p>Tenue de la comptabilité générale et analytique, déclarations fiscales.</p></div>
+    </article></main></body></html>"""
+    rec = FarojobScraper().parse_offer("https://www.farojob.net/jobs/acme-recrute-comptable/", soup(html))
+    assert rec["entreprise"] == "ACME"
+    assert rec["type_contrat"] == "Secteur privé"
