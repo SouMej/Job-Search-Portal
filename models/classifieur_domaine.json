@@ -1,0 +1,34 @@
+{
+  "modele": "SVM mots + caractères",
+  "parametres": "{'C': 1}",
+  "entraine_sur": 3479,
+  "classes": [
+    "Commercial & Vente",
+    "Data & IA",
+    "Enseignement & Formation",
+    "Finance, Comptabilité & Audit",
+    "Hôtellerie, Restauration & Tourisme",
+    "Informatique & Développement",
+    "Ingénierie, Maintenance & BTP",
+    "Logistique, Achats & Transport",
+    "Marketing, Communication & Design",
+    "Production & Qualité",
+    "RH, Administration & Juridique",
+    "Santé & Pharmacie",
+    "Service client & Centre d'appels"
+  ],
+  "evaluation_gold": {
+    "accuracy": 0.839,
+    "f1_macro": 0.815,
+    "n": 305
+  },
+  "evaluation_test": {
+    "accuracy": 0.8,
+    "f1_macro": 0.775,
+    "n": 696
+  },
+  "reference_regles_gold": {
+    "accuracy": 0.807
+  },
+  "pretraitement": "src.text.preprocess(src.preparation.model_text(df))"
+}

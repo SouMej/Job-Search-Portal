@@ -87,3 +87,14 @@ jupyter notebook                        # ouvrir 02 puis 03 et tout exécuter
 | `data/annotation/echantillon_a_verifier.csv` | 313 offres à vérifier à la main |
 | `reports/audit_qualite_avant_apres.csv` | Audit qualité avant / après |
 | `reports/figures/` | Graphiques pour la présentation |
+
+## Modélisation et évaluation (sprint 4)
+
+| Fichier | Contenu |
+|---|---|
+| `notebooks/04_modelisation_evaluation.ipynb` | 6 modèles comparés, évaluation sur test et sur l'échantillon vérifié, analyse d'erreurs |
+| `notebooks/04b_camembert_colab.ipynb` | (optionnel, non exécuté) CamemBERT sur Google Colab |
+| `data/annotation/echantillon_verifie.csv` | 310 offres vérifiées à la main (examen final) |
+| `models/classifieur_domaine.joblib` + `.json` | modèle final (SVM mots + caractères, probabilités calibrées) |
+| `src/predict.py` | `DomainClassifier().predict_df(df)` → domaine + confiance |
+| `reports/comparaison_modeles.csv`, `reports/precision_regles_gold.csv` | tableaux de résultats |

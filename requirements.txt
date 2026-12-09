@@ -18,3 +18,7 @@ langdetect>=1.0.9
 prince>=0.13            # AFC
 adjustText>=1.0         # placement des étiquettes de l'AFC
 jupyter
+
+# Sprint 4 — modélisation
+xgboost>=2.0
+joblib>=1.3

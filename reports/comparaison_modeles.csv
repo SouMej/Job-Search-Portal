@@ -1,0 +1,7 @@
+modèle,meilleurs paramètres,F1-macro CV (train),F1-macro test,accuracy test,F1-macro gold,accuracy gold,temps réglage (s),prédiction (ms/offre)
+SVM mots + caractères,{'C': 1},0.799,0.775,0.8,0.815,0.839,27.151,0.627
+SVM linéaire,{'C': 0.5},0.792,0.771,0.784,0.808,0.846,5.068,0.088
+Régression logistique,{'C': 30},0.784,0.757,0.779,0.805,0.839,23.165,0.098
+Naive Bayes,{'alpha': 0.1},0.741,0.688,0.74,0.748,0.816,3.905,0.099
+XGBoost,"{'learning_rate': 0.1, 'max_depth': 4}",0.741,0.725,0.754,0.809,0.816,92.098,0.151
+Random Forest,"{'min_samples_leaf': 2, 'n_estimators': 300}",0.73,0.72,0.737,0.795,0.826,12.376,0.166
