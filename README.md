@@ -98,3 +98,20 @@ jupyter notebook                        # ouvrir 02 puis 03 et tout exécuter
 | `models/classifieur_domaine.joblib` + `.json` | modèle final (SVM mots + caractères, probabilités calibrées) |
 | `src/predict.py` | `DomainClassifier().predict_df(df)` → domaine + confiance |
 | `reports/comparaison_modeles.csv`, `reports/precision_regles_gold.csv` | tableaux de résultats |
+
+## Portail web (sprint 5)
+
+```bash
+pip install -r requirements.txt
+uvicorn app.backend.main:app --reload
+```
+Puis ouvrir **http://127.0.0.1:8000**. Au premier lancement (environ 15 s), la base `data/portal.db` est créée à partir de `data/processed/jobs_clean.csv`, et chaque offre est classée par le modèle.
+
+| Page | Contenu |
+|---|---|
+| Offres | recherche, filtres (domaine, région, contrat, expérience, salaire, télétravail), détail d'une offre avec les probabilités du modèle |
+| Marché | chiffres clés, offres par domaine, salaire médian, régions, performance du modèle |
+| Tester le modèle | classer une offre collée à la main |
+| Mettre à jour | lance le scraping incrémental → nettoyage → classification → ajout en base |
+
+Documentation interactive de l'API : **http://127.0.0.1:8000/docs**

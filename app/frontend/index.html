@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radar Emploi Tunisie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#offres" aria-label="Radar Emploi, accueil">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/>
+        <circle cx="16" cy="16" r="8.5" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>
+        <path d="M16 16 L27 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="16" cy="16" r="3" fill="currentColor"/>
+      </svg>
+      <span>Radar Emploi</span>
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#offres" data-tab="offres">Offres</a>
+      <a href="#marche" data-tab="marche">Marché</a>
+      <a href="#tester" data-tab="tester">Tester le modèle</a>
+    </nav>
+    <div class="refresh">
+      <span id="refresh-status" class="refresh-status" aria-live="polite"></span>
+      <button id="refresh-btn" class="btn btn-ghost" type="button">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-1.9-4.6M16.5 3.5v3.6h-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Mettre à jour
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================== OFFRES ============================== -->
+  <main id="view-offres" class="view">
+    <section class="search">
+      <h1 id="headline">Les offres d'emploi en Tunisie, triées par métier.</h1>
+      <div class="search-row">
+        <label class="search-box">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m14 14 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="q" type="search" placeholder="Métier, entreprise, compétence…" autocomplete="off" aria-label="Rechercher une offre">
+        </label>
+        <select id="tri" aria-label="Trier les offres">
+          <option value="recent">Plus récentes</option>
+          <option value="salaire">Salaire le plus élevé</option>
+        </select>
+        <button id="filters-toggle" class="btn btn-ghost only-mobile" type="button" aria-expanded="false" aria-controls="filters">Filtres</button>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside id="filters" class="filters" aria-label="Filtres">
+        <div class="filter-block">
+          <div class="filter-head">
+            <h2>Domaine</h2>
+            <button class="link-btn" type="button" data-reset="domaine">Tout voir</button>
+          </div>
+          <ul id="f-domaine" class="domain-list"></ul>
+        </div>
+
+        <div class="filter-block">
+          <h2>Région</h2>
+          <select id="f-gouvernorat" aria-label="Gouvernorat">
+            <option value="">Toute la Tunisie</option>
+          </select>
+        </div>
+
+        <div class="filter-block">
+          <h2>Contrat</h2>
+          <div id="f-contrat" class="chips"></div>
+        </div>
+
+        <div class="filter-block">
+          <h2>Expérience demandée</h2>
+          <div id="f-seniorite" class="chips"></div>
+        </div>
+
+        <div class="filter-block switches">
+          <label class="switch"><input id="f-salaire" type="checkbox"><span></span>Salaire affiché</label>
+          <label class="switch"><input id="f-teletravail" type="checkbox"><span></span>Télétravail possible</label>
+        </div>
+
+        <button id="reset-all" class="link-btn reset-all" type="button">Effacer tous les filtres</button>
+      </aside>
+
+      <section class="results" aria-live="polite">
+        <div class="results-head">
+          <p id="count" class="count"></p>
+          <div id="active-filters" class="active-filters"></div>
+        </div>
+        <ol id="list" class="offer-list"></ol>
+        <div id="empty" class="empty" hidden>
+          <p>Aucune offre ne correspond à ces critères.</p>
+          <button class="btn btn-ghost" type="button" id="empty-reset">Effacer les filtres</button>
+        </div>
+        <button id="more" class="btn btn-ghost more" type="button" hidden>Afficher plus d'offres</button>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============================== MARCHÉ ============================== -->
+  <main id="view-marche" class="view" hidden>
+    <section class="market-intro">
+      <h1>Le marché en ce moment</h1>
+      <p class="lede">Calculé sur les offres encore ouvertes, collectées sur Tanitjobs, Keejob et Farojob.</p>
+      <dl id="kpis" class="kpis"></dl>
+    </section>
+    <div class="market-grid">
+      <section class="panel">
+        <h2>Offres par domaine</h2>
+        <p class="panel-note">Domaine prédit par le modèle de classification.</p>
+        <div id="chart-domaines" class="hbars"></div>
+      </section>
+      <section class="panel">
+        <h2>Salaire médian affiché</h2>
+        <p class="panel-note">Milieu de la fourchette, en TND par mois. Domaines avec au moins 10 offres affichant un salaire.</p>
+        <div id="chart-salaires" class="hbars"></div>
+      </section>
+      <section class="panel">
+        <h2>Où recrute-t-on&nbsp;?</h2>
+        <p class="panel-note">Les 10 gouvernorats avec le plus d'offres.</p>
+        <div id="chart-gouv" class="hbars"></div>
+      </section>
+      <section class="panel">
+        <h2>Le modèle derrière le portail</h2>
+        <div id="model-card" class="model-card"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============================== TESTER ============================== -->
+  <main id="view-tester" class="view" hidden>
+    <section class="tester">
+      <div class="tester-form">
+        <h1>Dans quel domaine classer cette offre&nbsp;?</h1>
+        <p class="lede">Collez une offre d'emploi : le modèle prédit son domaine métier, comme pour chaque offre du portail.</p>
+        <form id="classify-form">
+          <label for="t-titre">Titre du poste</label>
+          <input id="t-titre" type="text" maxlength="300" placeholder="Ex. Développeur Full Stack React / Node">
+          <label for="t-desc">Description <span class="optional">(facultatif, mais plus précis)</span></label>
+          <textarea id="t-desc" rows="7" maxlength="8000" placeholder="Missions, profil recherché, compétences…"></textarea>
+          <div class="examples">
+            <span>Exemples :</span>
+            <button type="button" class="chip" data-ex="0">Téléconseiller</button>
+            <button type="button" class="chip" data-ex="1">Data analyst</button>
+            <button type="button" class="chip" data-ex="2">Délégué médical</button>
+          </div>
+          <button class="btn btn-primary" type="submit">Classer l'offre</button>
+        </form>
+      </div>
+      <div class="tester-result" aria-live="polite">
+        <div id="classify-result" class="classify-empty">
+          <p>Le résultat apparaîtra ici, avec la probabilité des domaines les plus proches.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== DÉTAIL ============================== -->
+  <div id="drawer-backdrop" class="backdrop" hidden></div>
+  <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
+    <button id="drawer-close" class="drawer-close" type="button" aria-label="Fermer">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <div id="drawer-body"></div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
